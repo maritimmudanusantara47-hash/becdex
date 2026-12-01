@@ -197,6 +197,7 @@ export function PublicHeader() {
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg hover:bg-gray-50 text-sm font-semibold text-gray-700">{t.nav_home}</Link>
           <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg hover:bg-gray-50 text-sm font-semibold text-gray-700">{t.nav_about}</Link>
           <Link href="/explore" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg hover:bg-gray-50 text-sm font-semibold text-gray-700">{t.nav_explore}</Link>
+          <Link href="/verified-companies" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg hover:bg-gray-50 text-sm font-semibold text-gray-700">{t.nav_verified_companies}</Link>
           <Link href="/download" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg hover:bg-gray-50 text-sm font-semibold text-gray-700">{t.nav_download}</Link>
           <hr className="border-gray-100" />
           <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 rounded-lg hover:bg-gray-50 text-sm font-semibold text-gray-700">{t.nav_login}</Link>
