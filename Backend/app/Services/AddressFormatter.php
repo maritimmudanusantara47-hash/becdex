@@ -23,6 +23,12 @@ class AddressFormatter
         $formatted = [];
 
         foreach ($words as $word) {
+            // Keep Google Plus Codes (e.g. 4FC5+JVM) uppercase
+            if (preg_match('/^[A-Z0-9]{4,8}\+[A-Z0-9]{2,4}$/i', $word)) {
+                $formatted[] = strtoupper($word);
+                continue;
+            }
+
             $cleanWord = preg_replace('/[^a-zA-Z0-9]/', '', strtoupper($word));
 
             if (in_array($cleanWord, self::$keepUppercase)) {
