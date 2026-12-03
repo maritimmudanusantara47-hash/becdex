@@ -12,9 +12,9 @@ class AddressFormatter
     {
         if (empty(trim($address))) return '';
 
-        // 1. Bersihkan koma dobel dan spasi berulang
+        // 1. Bersihkan koma dobel dan spasi berulang (hindari memecah angka desimal seperti 21,5)
         $clean = preg_replace('/,(\s*,)+/', ',', $address);
-        $clean = preg_replace('/\s*,\s*/', ', ', $clean);
+        $clean = preg_replace('/(?<!\d)\s*,\s*|\s*,\s*(?!\d)/', ', ', $clean);
         $clean = preg_replace('/\s+/', ' ', $clean);
         $clean = trim($clean, ", ");
 
