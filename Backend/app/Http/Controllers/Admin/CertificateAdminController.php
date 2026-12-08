@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\CertificateUser;
 use App\Models\CertificateTemplate;
 use App\Models\Certificate;
+use App\Models\CompanyField;
 use App\Models\User;
 use App\Models\Submission;
 use App\Services\CertificateNumberService;
@@ -283,23 +284,7 @@ class CertificateAdminController extends Controller
         // 4. Mapping sektor perusahaan (EN → ID)
         $companyField = $cert->user->companyDetail->companyField ?? null;
         $sectorEn   = $companyField->name ?? 'Maritime Sector';
-        $sectorIdMap = [
-            "Marine Fisheries and Aquaculture"                 => "Perikanan dan Akuakultur Laut",
-            "Maritime Transport, Shipping, and Ports"          => "Transportasi Maritim, Pelayaran, dan Pelabuhan",
-            "Marine Tourism and Cruise Ships"                  => "Pariwisata Bahari dan Kapal Pesiar",
-            "Biotechnology and Marine Bioproducts Processing"  => "Bioteknologi dan Pengolahan Bioproduk Laut",
-            "Marine Biotechnology and Bioproducts Processing"  => "Bioteknologi Kelautan dan Pemrosesan Bioproduk",
-            "Seawater Desalination"                            => "Desalinasi Air Laut",
-            "Deep Sea Mining, Oil, and Gas"                    => "Pertambangan, Minyak, dan Gas Laut Dalam",
-            "Marine Renewable Energy"                          => "Energi Terbarukan Laut",
-            "Ship and Boat Building"                           => "Pembuatan Kapal dan Perahu",
-            "Ocean Building"                                   => "Bangunan Laut",
-            "Marine Defense and Security"                      => "Pertahanan dan Keamanan Laut",
-            "Maritime Research and Education"                  => "Riset dan Edukasi Maritim",
-            "Marine Communication, Equipment and Instrumentation" => "Komunikasi, Peralatan, dan Instrumentasi Kelautan",
-            "Marine Finance, Investment, and Banking"          => "Keuangan, Investasi, dan Perbankan Kelautan",
-        ];
-        $sectorId = $companyField->name_id ?? ($sectorIdMap[$sectorEn] ?? 'Sektor Maritim');
+        $sectorId   = CompanyField::getIndonesianName($companyField);
 
         // 5. Data untuk blade view
         $data = [

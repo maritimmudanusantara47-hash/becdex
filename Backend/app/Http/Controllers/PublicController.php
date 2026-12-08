@@ -70,7 +70,8 @@ class PublicController extends Controller
                     'company_name'    => $cert->user->name,
                     'company_country' => $cert->user->companyDetail->company_country,
                     'company_field'   => $cert->user->companyDetail->companyField ? [
-                        'name' => $cert->user->companyDetail->companyField->name,
+                        'name'    => $cert->user->companyDetail->companyField->name,
+                        'name_id' => $cert->user->companyDetail->companyField->name_id,
                     ] : null,
                     'becdex_category' => $cert->user->companyDetail->becdexCategory ? [
                         'name' => $cert->user->companyDetail->becdexCategory->name,
@@ -230,7 +231,9 @@ class PublicController extends Controller
                     'image'       => $cert->user?->image,
                     'country'     => $cert->user?->companyDetail?->company_country,
                     'sector'      => $cert->user?->companyDetail?->companyField?->name,
-                    'sector_id'   => $cert->user?->companyDetail?->companyField?->name_id,
+                    'sector_id'   => $cert->user?->companyDetail?->companyField
+                        ? CompanyField::getIndonesianName($cert->user->companyDetail->companyField)
+                        : null,
                     'description'    => $cert->user?->companyDetail?->description,
                     'description_en' => $cert->user?->companyDetail?->description_en,
                     'website'        => $cert->user?->companyDetail?->website,

@@ -785,12 +785,14 @@ const en = {
   about_principle_9: "Tax and Insurance Compliance",
   about_principle_10: "Competitive and Circular Economy",
 
-  about_sectors: "The 12 Maritime Sectors Evaluated under BECdex",
+  about_sectors: "The 14 Maritime Sectors Evaluated under BECdex",
   about_sector_list: [
     "Deep Sea Mining, Oil, and Gas",
     "Marine Biotechnology and Bioproducts Processing",
+    "Marine Carbon Management and Markets",
     "Marine Communication, Equipment and Instrumentation",
     "Marine Defense and Security",
+    "Marine Finance, Investment, and Banking",
     "Marine Fisheries and Aquaculture",
     "Marine Renewable Energy",
     "Marine Tourism and Cruise Ships",

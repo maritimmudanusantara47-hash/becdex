@@ -58,7 +58,7 @@ class BecdexLookupSeeder extends Seeder
             PerIndicatorStatus::updateOrCreate(['id' => $p['id']], $p);
         }
 
-        // 4. Company Fields (13 Official Blue Economy Sectors with Bilingual Translations)
+        // 4. Company Fields (14 Official Blue Economy Sectors with Bilingual Translations)
         $fields = [
             ['id' => 1, 'name' => 'Marine Tourism and Cruise Ships', 'name_id' => 'Wisata Bahari dan Kapal Pesiar'],
             ['id' => 2, 'name' => 'Maritime Research and Education', 'name_id' => 'Penelitian dan Pendidikan Maritim'],
@@ -73,6 +73,7 @@ class BecdexLookupSeeder extends Seeder
             ['id' => 11, 'name' => 'Maritime Transport, Shipping, and Ports', 'name_id' => 'Transportasi Maritim, Pelayaran, dan Pelabuhan'],
             ['id' => 12, 'name' => 'Ship and Boat Building', 'name_id' => 'Pembuatan Kapal dan Perahu'],
             ['id' => 13, 'name' => 'Marine Finance, Investment, and Banking', 'name_id' => 'Keuangan, Investasi, dan Perbankan Kelautan'],
+            ['id' => 14, 'name' => 'Marine Carbon Management and Markets', 'name_id' => 'Manajemen dan Pasar Karbon Kelautan'],
         ];
         foreach ($fields as $f) {
             CompanyField::updateOrCreate(['id' => $f['id']], $f);
@@ -262,6 +263,8 @@ class BecdexLookupSeeder extends Seeder
 
         DB::statement('SET FOREIGN_KEY_CHECKS=1;');
 
-        $this->command->info('BecdexLookupSeeder: Seeded lookups (13 sectors, 6 indicator statuses, 153 countries, categories, submission statuses) matching production database.');
+        \Illuminate\Support\Facades\Cache::forget('public_lookups');
+
+        $this->command->info('BecdexLookupSeeder: Seeded lookups (14 sectors, 6 indicator statuses, 153 countries, categories, submission statuses) matching production database.');
     }
 }

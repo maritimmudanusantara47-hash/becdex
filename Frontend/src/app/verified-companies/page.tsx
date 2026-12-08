@@ -10,7 +10,7 @@ import { LoadingSpinner } from "@/components/ui/index";
 import { MapPin, FileText, Globe, CheckCircle2, Search, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { MdCheckCircle } from "react-icons/md";
 import { useTranslation } from "@/store/lang";
-import { getSectorLabel } from "@/constants/sectors";
+import { getSectorLabel, DEFAULT_SECTORS } from "@/constants/sectors";
 
 
 interface Company {
@@ -24,7 +24,7 @@ interface Company {
     company?: {
       company_name?: string;
       company_country?: string;
-      company_field?: { name: string };
+      company_field?: { name: string; name_id?: string | null };
       becdex_category?: { name: string };
     };
   };
@@ -68,7 +68,7 @@ export default function VerifiedCompaniesPage() {
   });
 
   const coastalStates = lookupsData?.countries || [];
-  const sectors = lookupsData?.company_fields || [];
+  const sectors = lookupsData?.company_fields?.length ? lookupsData.company_fields : DEFAULT_SECTORS;
 
   // BECdex Categories: Standard, Good, Excellent
   const becdexCategories = [
@@ -231,7 +231,13 @@ export default function VerifiedCompaniesPage() {
                 {filteredCompanies.map((cert: Company) => {
                   const companyName = cert.user?.company?.company_name || cert.user?.name || "Unknown Company";
                   const countryName = getCountryName(cert.user?.company?.company_country);
-                  const sectorName = cert.user?.company?.company_field?.name || "Marine Sector";
+                  const rawSectorName = cert.user?.company?.company_field?.name;
+                  const sectorName = rawSectorName
+                    ? getSectorLabel(
+                        { id: 0, name: rawSectorName, name_id: cert.user?.company?.company_field?.name_id },
+                        locale
+                      )
+                    : "Marine Sector";
                   const catName = cert.certificate?.name || cert.user?.company?.becdex_category?.name || "Standard";
 
                   const isClickable = Boolean(cert.is_detail_public);

@@ -13,6 +13,7 @@ export const SECTOR_ID_MAP: Record<string, string> = {
   "Maritime Research and Education": "Riset dan Edukasi Maritim",
   "Marine Communication, Equipment and Instrumentation": "Komunikasi, Peralatan, dan Instrumentasi Kelautan",
   "Marine Finance, Investment, and Banking": "Keuangan, Investasi, dan Perbankan Maritim",
+  "Marine Carbon Management and Markets": "Manajemen dan Pasar Karbon Kelautan",
   // Fallbacks for seeder variants
   "Capture Fisheries & Aquaculture": "Perikanan Tangkap & Budidaya",
   "Marine Biotechnology & Processing": "Bioteknologi & Pengolahan Hasil Laut",
@@ -45,19 +46,20 @@ export function getSectorLabel(
 }
 
 export const DEFAULT_SECTORS: SectorLookupItem[] = [
-  { id: 1, name: "Marine Fisheries and Aquaculture", name_id: "Perikanan dan Akuakultur Laut" },
-  { id: 2, name: "Maritime Transport, Shipping, and Ports", name_id: "Transportasi Maritim, Pelayaran, dan Pelabuhan" },
-  { id: 3, name: "Marine Tourism and Cruise Ships", name_id: "Pariwisata Bahari dan Kapal Pesiar" },
-  { id: 4, name: "Marine Biotechnology and Bioproducts Processing", name_id: "Bioteknologi dan Pengolahan Bioproduk Laut" },
-  { id: 5, name: "Seawater Desalination", name_id: "Desalinasi Air Laut" },
-  { id: 6, name: "Deep Sea Mining, Oil, and Gas", name_id: "Pertambangan, Minyak, dan Gas Laut Dalam" },
-  { id: 7, name: "Marine Renewable Energy", name_id: "Energi Terbarukan Laut" },
-  { id: 8, name: "Ship and Boat Building", name_id: "Pembuatan Kapal dan Perahu" },
-  { id: 9, name: "Ocean Building", name_id: "Bangunan Laut" },
-  { id: 10, name: "Marine Defense and Security", name_id: "Pertahanan dan Keamanan Laut" },
-  { id: 11, name: "Maritime Research and Education", name_id: "Riset dan Edukasi Maritim" },
-  { id: 12, name: "Marine Communication, Equipment and Instrumentation", name_id: "Komunikasi, Peralatan, dan Instrumentasi Kelautan" },
-  { id: 13, name: "Marine Finance, Investment, and Banking", name_id: "Keuangan, Investasi, dan Perbankan Maritim" },
+  { id: 1, name: "Marine Tourism and Cruise Ships", name_id: "Wisata Bahari dan Kapal Pesiar" },
+  { id: 2, name: "Maritime Research and Education", name_id: "Penelitian dan Pendidikan Maritim" },
+  { id: 3, name: "Ocean Building", name_id: "Gedung Ocean" },
+  { id: 4, name: "Marine Fisheries and Aquaculture", name_id: "Perikanan Laut dan Akuakultur" },
+  { id: 5, name: "Deep Sea Mining, Oil, and Gas", name_id: "Pertambangan, Minyak, dan Gas Laut Dalam" },
+  { id: 6, name: "Seawater Desalination", name_id: "Desalinasi Air Laut" },
+  { id: 7, name: "Marine Renewable Energy", name_id: "Energi Terbarukan Kelautan" },
+  { id: 8, name: "Marine Communication, Equipment and Instrumentation", name_id: "Komunikasi, Peralatan, dan Instrumentasi Kelautan" },
+  { id: 9, name: "Marine Defense and Security", name_id: "Pertahanan dan Keamanan Laut" },
+  { id: 10, name: "Marine Biotechnology and Bioproducts Processing", name_id: "Bioteknologi Kelautan dan Pemrosesan Bioproduk" },
+  { id: 11, name: "Maritime Transport, Shipping, and Ports", name_id: "Transportasi Maritim, Pelayaran, dan Pelabuhan" },
+  { id: 12, name: "Ship and Boat Building", name_id: "Pembuatan Kapal dan Perahu" },
+  { id: 13, name: "Marine Finance, Investment, and Banking", name_id: "Keuangan, Investasi, dan Perbankan Kelautan" },
+  { id: 14, name: "Marine Carbon Management and Markets", name_id: "Manajemen dan Pasar Karbon Kelautan" },
 ];
 
 export const DEFAULT_COUNTRIES: CountryLookupItem[] = [
